@@ -10,10 +10,32 @@
     return CATEGORIES.includes(category);
   }
 
+  function toCents(raw) {
+    if (typeof raw === "number") {
+      if (!Number.isFinite(raw)) return null;
+      return Math.round(raw * 100);
+    }
+    if (typeof raw === "string") {
+      const clean = String(raw).trim();
+      if (!/^-?\d+(\.\d{1,2})?$/.test(clean)) return null;
+      const num = Number(clean);
+      if (!Number.isFinite(num)) return null;
+      return Math.round(num * 100);
+    }
+    return null;
+  }
+
+  function fromCents(cents) {
+    if (!Number.isFinite(cents)) return "0.00";
+    return (cents / 100).toFixed(2);
+  }
+
   const api = {
     CATEGORIES,
     CURRENCY_META,
     isValidCategory,
+    toCents,
+    fromCents,
   };
 
   if (typeof module !== "undefined" && module.exports) {
