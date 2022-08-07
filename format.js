@@ -13,14 +13,14 @@
   function toCents(raw) {
     if (typeof raw === "number") {
       if (!Number.isFinite(raw)) return null;
-      return Math.round(raw * 100);
+      return Math.sign(raw) * Math.round((Math.abs(raw) + Number.EPSILON) * 100);
     }
     if (typeof raw === "string") {
       const clean = String(raw).trim();
       if (!/^-?\d+(\.\d{1,2})?$/.test(clean)) return null;
       const num = Number(clean);
       if (!Number.isFinite(num)) return null;
-      return Math.round(num * 100);
+      return Math.sign(num) * Math.round((Math.abs(num) + Number.EPSILON) * 100);
     }
     return null;
   }
