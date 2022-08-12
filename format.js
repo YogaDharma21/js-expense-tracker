@@ -30,12 +30,20 @@
     return (cents / 100).toFixed(2);
   }
 
+  function formatCurrency(cents, code) {
+    const meta = CURRENCY_META[code] || CURRENCY_META.USD;
+    const safe = Math.trunc(cents);
+    const absStr = (Math.abs(safe) / 100).toFixed(meta.decimals);
+    return (safe < 0 ? "-" : "") + meta.symbol + absStr;
+  }
+
   const api = {
     CATEGORIES,
     CURRENCY_META,
     isValidCategory,
     toCents,
     fromCents,
+    formatCurrency,
   };
 
   if (typeof module !== "undefined" && module.exports) {
