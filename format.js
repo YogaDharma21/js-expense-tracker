@@ -4,6 +4,8 @@
   const CATEGORIES = ["Housing", "Food", "Transport", "Utilities", "Study", "Health", "Income", "Other"];
   const CURRENCY_META = {
     USD: { symbol: "$", decimals: 2 },
+    EUR: { symbol: "EUR ", decimals: 2 },
+    IDR: { symbol: "Rp ", decimals: 0 },
   };
 
   function isValidCategory(category) {
