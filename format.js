@@ -39,6 +39,10 @@
     return (safe < 0 ? "-" : "") + meta.symbol + absStr;
   }
 
+  function isValidIsoDate(dateStr) {
+    return typeof dateStr === "string" && /^\d{4}-\d{2}-\d{2}$/.test(dateStr);
+  }
+
   const api = {
     CATEGORIES,
     CURRENCY_META,
@@ -46,6 +50,7 @@
     toCents,
     fromCents,
     formatCurrency,
+    isValidIsoDate,
   };
 
   if (typeof module !== "undefined" && module.exports) {
