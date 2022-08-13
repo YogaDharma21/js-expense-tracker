@@ -40,7 +40,14 @@
   }
 
   function isValidIsoDate(dateStr) {
-    return typeof dateStr === "string" && /^\d{4}-\d{2}-\d{2}$/.test(dateStr);
+    if (typeof dateStr !== "string") return false;
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr);
+    if (!match) return false;
+    const y = Number(match[1]);
+    const m = Number(match[2]);
+    const d = Number(match[3]);
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
   }
 
   const api = {
