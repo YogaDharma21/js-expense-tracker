@@ -50,6 +50,19 @@
     return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
   }
 
+  const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+  function getMonthKey(dateStr) {
+    return isValidIsoDate(dateStr) ? dateStr.slice(0, 7) : "";
+  }
+
+  function formatMonthLabel(monthKey) {
+    const match = /^(\d{4})-(\d{2})$/.exec(String(monthKey || ""));
+    if (!match) return String(monthKey || "");
+    const idx = Number(match[2]) - 1;
+    return (MONTHS[idx] || match[2]) + " " + match[1];
+  }
+
   const api = {
     CATEGORIES,
     CURRENCY_META,
@@ -58,6 +71,8 @@
     fromCents,
     formatCurrency,
     isValidIsoDate,
+    getMonthKey,
+    formatMonthLabel,
   };
 
   if (typeof module !== "undefined" && module.exports) {
