@@ -63,6 +63,15 @@
     return (MONTHS[idx] || match[2]) + " " + match[1];
   }
 
+  function normalizeWhitespace(value) {
+    return String(value === undefined || value === null ? "" : value).trim().replace(/\s+/g, " ");
+  }
+
+  function clampText(value, maxLen) {
+    const clean = normalizeWhitespace(value);
+    return clean.length > maxLen ? clean.slice(0, maxLen) : clean;
+  }
+
   const api = {
     CATEGORIES,
     CURRENCY_META,
@@ -73,6 +82,8 @@
     isValidIsoDate,
     getMonthKey,
     formatMonthLabel,
+    normalizeWhitespace,
+    clampText,
   };
 
   if (typeof module !== "undefined" && module.exports) {
