@@ -11,6 +11,16 @@
     <header class="header-row">
       <h1 class="title">Expense Tracker</h1>
     </header>
+    <section class="kpi-grid" aria-label="Budget summary">
+      <article class="card"><div class="kpi-label">Income</div><div class="kpi-value num amt-income" id="kpi-income">$0.00</div><div class="kpi-sub num" id="kpi-income-count">0 entries</div></article>
+      <article class="card"><div class="kpi-label">Expenses</div><div class="kpi-value num amt-expense" id="kpi-expense">$0.00</div><div class="kpi-sub num" id="kpi-expense-count">0 entries</div></article>
+      <article class="card"><div class="kpi-label">Net Balance</div><div class="kpi-value num" id="kpi-net">$0.00</div><div class="kpi-sub num" id="kpi-total-count">0 total</div></article>
+      <article class="card">
+        <div class="kpi-label">Monthly Cap</div>
+        <div class="kpi-value num" id="kpi-cap-status">No Cap</div>
+        <div class="cap-track"><div class="cap-fill" id="cap-fill" style="width: 0%"></div></div>
+      </article>
+    </section>
   </div>
   <script src="format.js"></script>
 </body>
