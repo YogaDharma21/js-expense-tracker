@@ -35,8 +35,13 @@
   function formatCurrency(cents, code) {
     const meta = CURRENCY_META[code] || CURRENCY_META.USD;
     const safe = Math.trunc(cents);
-    const absStr = (Math.abs(safe) / 100).toFixed(meta.decimals);
-    return (safe < 0 ? "-" : "") + meta.symbol + absStr;
+    const sign = safe < 0 ? "-" : "";
+    const absCents = Math.abs(safe);
+    const wholeUnits = meta.decimals === 0 ? Math.round(absCents / 100) : Math.floor(absCents / 100);
+    const wholeStr = String(wholeUnits).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    if (meta.decimals === 0) return sign + meta.symbol + wholeStr;
+    const frac = String(absCents % 100).padStart(2, "0");
+    return sign + meta.symbol + wholeStr + "." + frac;
   }
 
   function isValidIsoDate(dateStr) {
