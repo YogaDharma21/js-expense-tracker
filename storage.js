@@ -17,11 +17,25 @@
     return customStorage || createMemoryStorage();
   }
 
+  function loadEntries(storage, key) {
+    const store = resolveStorage(storage);
+    const targetKey = key || DEFAULT_STORAGE_KEY;
+    try {
+      const raw = store.getItem(targetKey);
+      if (!raw) return { entries: [], warning: null };
+      const parsed = JSON.parse(raw);
+      return { entries: parsed, warning: null };
+    } catch (_err) {
+      return { entries: [], warning: "Failed to parse stored entries." };
+    }
+  }
+
   const api = {
     DEFAULT_STORAGE_KEY,
     DEFAULT_PREFS_KEY,
     createMemoryStorage,
     resolveStorage,
+    loadEntries,
   };
 
   if (typeof module !== "undefined" && module.exports) {
