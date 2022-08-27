@@ -24,7 +24,7 @@
       const raw = store.getItem(targetKey);
       if (!raw) return { entries: [], warning: null };
       const parsed = JSON.parse(raw);
-      return { entries: parsed, warning: null };
+      return { entries: Array.isArray(parsed) ? parsed : [], warning: null };
     } catch (_err) {
       return { entries: [], warning: "Failed to parse stored entries." };
     }
