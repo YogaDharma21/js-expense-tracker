@@ -30,12 +30,20 @@
     }
   }
 
+  function saveEntries(entries, storage, key) {
+    const store = resolveStorage(storage);
+    const targetKey = key || DEFAULT_STORAGE_KEY;
+    store.setItem(targetKey, JSON.stringify(entries));
+    return { ok: true, error: null };
+  }
+
   const api = {
     DEFAULT_STORAGE_KEY,
     DEFAULT_PREFS_KEY,
     createMemoryStorage,
     resolveStorage,
     loadEntries,
+    saveEntries,
   };
 
   if (typeof module !== "undefined" && module.exports) {
