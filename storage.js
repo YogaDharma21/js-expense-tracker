@@ -24,6 +24,7 @@
       const raw = store.getItem(targetKey);
       if (!raw) return { entries: [], warning: null };
       const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return { entries: [], warning: "Invalid ledger payload." };
       return { entries: Array.isArray(parsed) ? parsed : [], warning: null };
     } catch (_err) {
       return { entries: [], warning: "Failed to parse stored entries." };
@@ -33,8 +34,15 @@
   function saveEntries(entries, storage, key) {
     const store = resolveStorage(storage);
     const targetKey = key || DEFAULT_STORAGE_KEY;
-    store.setItem(targetKey, JSON.stringify(entries));
-    return { ok: true, error: null };
+    if (!Array.isArray(entries)) {
+      return { ok: false, error: "Entries must be an array." };
+    }
+    try {
+      store.setItem(targetKey, JSON.stringify(entries));
+      return { ok: true, error: null };
+    } catch (err) {
+      return { ok: false, error: err && err.message ? err.message : "Storage write failed." };
+    }
   }
 
   const api = {
