@@ -45,6 +45,11 @@
     }
   }
 
+  function clearEntries(storage, key) {
+    const store = resolveStorage(storage);
+    store.removeItem(key || DEFAULT_STORAGE_KEY);
+  }
+
   const api = {
     DEFAULT_STORAGE_KEY,
     DEFAULT_PREFS_KEY,
@@ -52,6 +57,7 @@
     resolveStorage,
     loadEntries,
     saveEntries,
+    clearEntries,
   };
 
   if (typeof module !== "undefined" && module.exports) {
