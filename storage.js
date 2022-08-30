@@ -59,7 +59,8 @@
       const parsed = JSON.parse(raw);
       if (!parsed || typeof parsed !== "object") return defaults;
       const currency = ["USD", "EUR", "IDR"].includes(parsed.currency) ? parsed.currency : "USD";
-      const budgetCapCents = parsed.budgetCapCents || 0;
+      const rawCap = Number(parsed.budgetCapCents);
+      const budgetCapCents = Number.isInteger(rawCap) && rawCap >= 0 ? rawCap : 0;
       return { currency, budgetCapCents };
     } catch (_err) {
       return defaults;
