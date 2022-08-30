@@ -50,6 +50,36 @@
     store.removeItem(key || DEFAULT_STORAGE_KEY);
   }
 
+  function loadPreferences(storage, key) {
+    const store = resolveStorage(storage);
+    const defaults = { currency: "USD", budgetCapCents: 0 };
+    try {
+      const raw = store.getItem(key || DEFAULT_PREFS_KEY);
+      if (!raw) return defaults;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== "object") return defaults;
+      const currency = ["USD", "EUR", "IDR"].includes(parsed.currency) ? parsed.currency : "USD";
+      const budgetCapCents = parsed.budgetCapCents || 0;
+      return { currency, budgetCapCents };
+    } catch (_err) {
+      return defaults;
+    }
+  }
+
+  function savePreferences(prefs, storage, key) {
+    const store = resolveStorage(storage);
+    const clean = {
+      currency: prefs && ["USD", "EUR", "IDR"].includes(prefs.currency) ? prefs.currency : "USD",
+      budgetCapCents: prefs && Number.isInteger(prefs.budgetCapCents) && prefs.budgetCapCents >= 0 ? prefs.budgetCapCents : 0,
+    };
+    try {
+      store.setItem(key || DEFAULT_PREFS_KEY, JSON.stringify(clean));
+      return { ok: true };
+    } catch (_err) {
+      return { ok: false };
+    }
+  }
+
   const api = {
     DEFAULT_STORAGE_KEY,
     DEFAULT_PREFS_KEY,
@@ -58,6 +88,8 @@
     loadEntries,
     saveEntries,
     clearEntries,
+    loadPreferences,
+    savePreferences,
   };
 
   if (typeof module !== "undefined" && module.exports) {
