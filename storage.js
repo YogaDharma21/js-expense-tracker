@@ -14,7 +14,13 @@
   }
 
   function resolveStorage(customStorage) {
-    return customStorage || createMemoryStorage();
+    if (customStorage) return customStorage;
+    try {
+      if (typeof localStorage !== "undefined") return localStorage;
+    } catch (_err) {
+      return createMemoryStorage();
+    }
+    return createMemoryStorage();
   }
 
   function loadEntries(storage, key) {
