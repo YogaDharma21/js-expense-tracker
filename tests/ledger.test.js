@@ -25,3 +25,14 @@ test("BudgetStorage persists entries using in-memory storage adapter", () => {
   assert.equal(loaded.entries.length, 1);
   assert.equal(loaded.entries[0].title, "Coffee");
 });
+
+test("BudgetStorage recovers from corrupt JSON and quota exceptions", () => {
+  const mem = Storage.createMemoryStorage();
+  mem.setItem(Storage.DEFAULT_STORAGE_KEY, "{bad json");
+  const bad = Storage.loadEntries(mem);
+  assert.deepEqual(bad.entries, []);
+  assert.ok(bad.warning);
+  const throwing = { setItem() { throw new Error("QuotaExceeded"); }, getItem() { return null; }, removeItem() {} };
+  const write = Storage.saveEntries([], throwing);
+  assert.equal(write.ok, false);
+});
