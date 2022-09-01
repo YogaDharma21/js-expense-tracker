@@ -1,6 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const Format = require("../format.js");
+const Storage = require("../storage.js");
 
 test("BudgetFormat converts dollars to integer cents without float drift", () => {
   assert.equal(Format.toCents("12.34"), 1234);
@@ -14,4 +15,13 @@ test("BudgetFormat validates leap years and rejects invalid calendar dates", () 
   assert.equal(Format.isValidIsoDate("2023-02-29"), false);
   assert.equal(Format.isValidIsoDate("2022-02-30"), false);
   assert.equal(Format.formatMonthLabel("2022-09"), "Sep 2022");
+});
+
+test("BudgetStorage persists entries using in-memory storage adapter", () => {
+  const mem = Storage.createMemoryStorage();
+  const sample = [{ id: "1", title: "Coffee", amountCents: 450, type: "expense", category: "Food", date: "2022-08-12" }];
+  assert.equal(Storage.saveEntries(sample, mem).ok, true);
+  const loaded = Storage.loadEntries(mem);
+  assert.equal(loaded.entries.length, 1);
+  assert.equal(loaded.entries[0].title, "Coffee");
 });
