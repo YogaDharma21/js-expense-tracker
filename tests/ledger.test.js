@@ -36,3 +36,11 @@ test("BudgetStorage recovers from corrupt JSON and quota exceptions", () => {
   const write = Storage.saveEntries([], throwing);
   assert.equal(write.ok, false);
 });
+
+test("BudgetStorage sanitizes preferences and budgetCapCents", () => {
+  const mem = Storage.createMemoryStorage();
+  mem.setItem(Storage.DEFAULT_PREFS_KEY, JSON.stringify({ currency: "BAD", budgetCapCents: -50 }));
+  const prefs = Storage.loadPreferences(mem);
+  assert.equal(prefs.currency, "USD");
+  assert.equal(prefs.budgetCapCents, 0);
+});
