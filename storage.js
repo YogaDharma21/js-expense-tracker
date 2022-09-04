@@ -23,15 +23,24 @@
     return createMemoryStorage();
   }
 
+  function safeJsonParse(raw) {
+    try {
+      return { ok: true, value: JSON.parse(raw) };
+    } catch (_err) {
+      return { ok: false, value: null };
+    }
+  }
+
   function loadEntries(storage, key) {
     const store = resolveStorage(storage);
     const targetKey = key || DEFAULT_STORAGE_KEY;
     try {
       const raw = store.getItem(targetKey);
       if (!raw) return { entries: [], warning: null };
-      const parsed = JSON.parse(raw);
-      if (!Array.isArray(parsed)) return { entries: [], warning: "Invalid ledger payload." };
-      return { entries: Array.isArray(parsed) ? parsed : [], warning: null };
+      const parsed = safeJsonParse(raw);
+      if (!parsed.ok) return { entries: [], warning: "Corrupt storage JSON ignored." };
+      if (!Array.isArray(parsed.value)) return { entries: [], warning: "Invalid ledger array payload." };
+      return { entries: parsed.value, warning: null };
     } catch (_err) {
       return { entries: [], warning: "Failed to parse stored entries." };
     }
