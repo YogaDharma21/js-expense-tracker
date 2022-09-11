@@ -37,8 +37,21 @@
     };
   }
 
+  function createEntry(input, idGen) {
+    const check = validateEntryInput(input);
+    if (!check.ok) return { ok: false, errors: check.errors, entry: null };
+    const gen = typeof idGen === "function" ? idGen : defaultIdGen;
+    const entry = {
+      id: gen(),
+      ...check.value,
+      createdAt: Date.now(),
+    };
+    return { ok: true, errors: [], entry };
+  }
+
   const api = {
     validateEntryInput,
+    createEntry,
   };
 
   if (typeof module !== "undefined" && module.exports) {
