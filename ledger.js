@@ -1,0 +1,49 @@
+(function (root) {
+  "use strict";
+
+  const Format =
+    typeof module !== "undefined" && module.exports
+      ? require("./format.js")
+      : root.BudgetFormat;
+
+  let idCounter = 0;
+  function defaultIdGen() {
+    idCounter += 1;
+    return "exp_" + Date.now().toString(36) + "_" + idCounter;
+  }
+
+  function validateEntryInput(input) {
+    const src = input || {};
+    const errors = [];
+    const title = String(src.title || "").trim();
+    const note = String(src.note || "").trim();
+    if (!title) errors.push("Title is required.");
+    const amountCents = Number.isInteger(src.amountCents)
+      ? src.amountCents
+      : Format.toCents(src.amount);
+    if (amountCents === null) {
+      errors.push("Valid amount is required.");
+    }
+    const type = src.type === "income" || src.type === "expense" ? src.type : null;
+    if (!type) errors.push("Type must be income or expense.");
+    const category = Format.isValidCategory(src.category) ? src.category : null;
+    if (!category) errors.push("Select a valid category.");
+    const date = Format.isValidIsoDate(src.date) ? src.date : null;
+    if (!date) errors.push("Date must use YYYY-MM-DD format.");
+    return {
+      ok: errors.length === 0,
+      errors,
+      value: { title, amountCents, type, category, date, note },
+    };
+  }
+
+  const api = {
+    validateEntryInput,
+  };
+
+  if (typeof module !== "undefined" && module.exports) {
+    module.exports = api;
+  } else {
+    root.BudgetLedger = api;
+  }
+})(typeof globalThis !== "undefined" ? globalThis : window);
