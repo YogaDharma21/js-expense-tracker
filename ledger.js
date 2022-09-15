@@ -49,9 +49,16 @@
     return { ok: true, errors: [], entry };
   }
 
+  function addEntry(entries, input, idGen) {
+    const res = createEntry(input, idGen);
+    if (!res.ok) return { ok: false, entries, entry: null, errors: res.errors };
+    return { ok: true, entries: entries.concat(res.entry), entry: res.entry, errors: [] };
+  }
+
   const api = {
     validateEntryInput,
     createEntry,
+    addEntry,
   };
 
   if (typeof module !== "undefined" && module.exports) {
