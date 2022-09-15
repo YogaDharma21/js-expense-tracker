@@ -55,10 +55,17 @@
     return { ok: true, entries: entries.concat(res.entry), entry: res.entry, errors: [] };
   }
 
+  function deleteEntry(entries, id) {
+    const removed = entries.find((item) => item.id === id) || null;
+    const next = entries.filter((item) => item.id !== id);
+    return { entries: next, removed };
+  }
+
   const api = {
     validateEntryInput,
     createEntry,
     addEntry,
+    deleteEntry,
   };
 
   if (typeof module !== "undefined" && module.exports) {
