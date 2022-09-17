@@ -61,11 +61,26 @@
     return { entries: next, removed };
   }
 
+  function updateEntry(entries, id, patch) {
+    const idx = entries.findIndex((item) => item.id === id);
+    if (idx === -1) return { ok: false, entries, errors: ["Entry not found."] };
+    const merged = { ...entries[idx], ...patch };
+    if (patch && patch.amount !== undefined && patch.amountCents === undefined) {
+      delete merged.amountCents;
+    }
+    const check = validateEntryInput(merged);
+    if (!check.ok) return { ok: false, entries, errors: check.errors };
+    const next = entries.slice();
+    next[idx] = { ...entries[idx], ...check.value };
+    return { ok: true, entries: next, entry: next[idx], errors: [] };
+  }
+
   const api = {
     validateEntryInput,
     createEntry,
     addEntry,
     deleteEntry,
+    updateEntry,
   };
 
   if (typeof module !== "undefined" && module.exports) {
