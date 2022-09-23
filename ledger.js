@@ -78,12 +78,38 @@
     return { ok: true, entries: next, entry: next[idx], errors: [] };
   }
 
+  function summarizeEntries(entries) {
+    let totalIncomeCents = 0;
+    let totalExpenseCents = 0;
+    let incomeCount = 0;
+    let expenseCount = 0;
+    for (let i = 0; i < entries.length; i += 1) {
+      const item = entries[i];
+      if (item.type === "income") {
+        totalIncomeCents += item.amountCents;
+        incomeCount += 1;
+      } else {
+        totalExpenseCents += item.amountCents;
+        expenseCount += 1;
+      }
+    }
+    return {
+      totalIncomeCents,
+      totalExpenseCents,
+      netCents: totalIncomeCents - totalExpenseCents,
+      count: entries.length,
+      incomeCount,
+      expenseCount,
+    };
+  }
+
   const api = {
     validateEntryInput,
     createEntry,
     addEntry,
     deleteEntry,
     updateEntry,
+    summarizeEntries,
   };
 
   if (typeof module !== "undefined" && module.exports) {
