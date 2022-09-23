@@ -21,8 +21,8 @@
     const amountCents = Number.isInteger(src.amountCents)
       ? src.amountCents
       : Format.toCents(src.amount);
-    if (amountCents === null) {
-      errors.push("Valid amount is required.");
+    if (amountCents === null || !Number.isInteger(amountCents) || amountCents <= 0) {
+      errors.push("Amount must be greater than zero.");
     }
     const type = src.type === "income" || src.type === "expense" ? src.type : null;
     if (!type) errors.push("Type must be income or expense.");
