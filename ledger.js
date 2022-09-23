@@ -28,6 +28,9 @@
     if (!type) errors.push("Type must be income or expense.");
     const category = Format.isValidCategory(src.category) ? src.category : null;
     if (!category) errors.push("Select a valid category.");
+    if (type === "income" && category !== "Income" && category !== "Other") {
+      errors.push("Income entries must use Income or Other category.");
+    }
     const date = Format.isValidIsoDate(src.date) ? src.date : null;
     if (!date) errors.push("Date must use YYYY-MM-DD format.");
     return {
