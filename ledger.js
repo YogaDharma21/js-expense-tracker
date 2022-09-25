@@ -109,7 +109,7 @@
     return entries.filter((item) => {
       if (f.category && f.category !== "all" && item.category !== f.category) return false;
       if (f.type && f.type !== "all" && item.type !== f.type) return false;
-
+      if (f.month && f.month !== "all" && Format.getMonthKey(item.date) !== f.month) return false;
 
 
       return true;
