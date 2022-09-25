@@ -103,6 +103,19 @@
     };
   }
 
+  function filterEntries(entries, filters) {
+    const f = filters || {};
+
+    return entries.filter((item) => {
+      if (f.category && f.category !== "all" && item.category !== f.category) return false;
+      if (f.type && f.type !== "all" && item.type !== f.type) return false;
+
+
+
+      return true;
+    });
+  }
+
   const api = {
     validateEntryInput,
     createEntry,
@@ -110,6 +123,7 @@
     deleteEntry,
     updateEntry,
     summarizeEntries,
+    filterEntries,
   };
 
   if (typeof module !== "undefined" && module.exports) {
