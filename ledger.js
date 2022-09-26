@@ -119,6 +119,21 @@
     });
   }
 
+  function sortEntries(entries, sortBy) {
+    const copy = entries.slice();
+    const mode = sortBy || "date-desc";
+    copy.sort((a, b) => {
+      let diff = 0;
+      if (mode === "date-asc") diff = a.date.localeCompare(b.date);
+      else if (mode === "date-desc") diff = b.date.localeCompare(a.date);
+      else if (mode === "amount-asc") diff = a.amountCents - b.amountCents;
+      else if (mode === "amount-desc") diff = b.amountCents - a.amountCents;
+      if (diff !== 0) return diff;
+      return 0;
+    });
+    return copy;
+  }
+
   const api = {
     validateEntryInput,
     createEntry,
@@ -127,6 +142,7 @@
     updateEntry,
     summarizeEntries,
     filterEntries,
+    sortEntries,
   };
 
   if (typeof module !== "undefined" && module.exports) {
