@@ -129,7 +129,7 @@
       else if (mode === "amount-asc") diff = a.amountCents - b.amountCents;
       else if (mode === "amount-desc") diff = b.amountCents - a.amountCents;
       if (diff !== 0) return diff;
-      return 0;
+      return (b.createdAt || 0) - (a.createdAt || 0) || a.id.localeCompare(b.id);
     });
     return copy;
   }
