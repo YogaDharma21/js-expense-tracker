@@ -134,6 +134,24 @@
     return copy;
   }
 
+  function computeMonthlyTotals(entries) {
+    const buckets = new Map();
+    for (let i = 0; i < entries.length; i += 1) {
+      const item = entries[i];
+      const month = Format.getMonthKey(item.date);
+      if (!month) continue;
+      if (!buckets.has(month)) {
+        buckets.set(month, { month, incomeCents: 0, expenseCents: 0, netCents: 0, count: 0 });
+      }
+      const b = buckets.get(month);
+      if (item.type === "income") b.incomeCents += item.amountCents;
+      else b.expenseCents += item.amountCents;
+      b.netCents = b.incomeCents - b.expenseCents;
+      b.count += 1;
+    }
+    return Array.from(buckets.values()).sort((a, b) => a.month.localeCompare(b.month));
+  }
+
   const api = {
     validateEntryInput,
     createEntry,
@@ -143,6 +161,7 @@
     summarizeEntries,
     filterEntries,
     sortEntries,
+    computeMonthlyTotals,
   };
 
   if (typeof module !== "undefined" && module.exports) {
