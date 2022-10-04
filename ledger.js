@@ -152,6 +152,15 @@
     return Array.from(buckets.values()).sort((a, b) => a.month.localeCompare(b.month));
   }
 
+  function listAvailableMonths(entries) {
+    const months = new Set();
+    entries.forEach((e) => {
+      const key = Format.getMonthKey(e.date);
+      if (key) months.add(key);
+    });
+    return Array.from(months).sort((a, b) => b.localeCompare(a));
+  }
+
   const api = {
     validateEntryInput,
     createEntry,
@@ -162,6 +171,7 @@
     filterEntries,
     sortEntries,
     computeMonthlyTotals,
+    listAvailableMonths,
   };
 
   if (typeof module !== "undefined" && module.exports) {
