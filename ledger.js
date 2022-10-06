@@ -161,6 +161,27 @@
     return Array.from(months).sort((a, b) => b.localeCompare(a));
   }
 
+  function computeCategoryBreakdown(entries, typeFilter) {
+    const targetType = typeFilter || "expense";
+    const totals = new Map();
+    let grandTotal = 0;
+    entries.forEach((item) => {
+      if (targetType !== "all" && item.type !== targetType) return;
+      const prev = totals.get(item.category) || { category: item.category, totalCents: 0, count: 0 };
+      prev.totalCents += item.amountCents;
+      prev.count += 1;
+      totals.set(item.category, prev);
+      grandTotal += item.amountCents;
+    });
+
+    return Array.from(totals.values())
+      .map((row) => ({
+        ...row,
+        sharePct: grandTotal > 0 ? Math.round((row.totalCents / grandTotal) * 1000) / 10 : 0,
+      }))
+      .sort((a, b) => b.totalCents - a.totalCents);
+  }
+
   const api = {
     validateEntryInput,
     createEntry,
@@ -172,6 +193,7 @@
     sortEntries,
     computeMonthlyTotals,
     listAvailableMonths,
+    computeCategoryBreakdown,
   };
 
   if (typeof module !== "undefined" && module.exports) {
