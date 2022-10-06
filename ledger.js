@@ -173,7 +173,7 @@
       totals.set(item.category, prev);
       grandTotal += item.amountCents;
     });
-
+    if (grandTotal === 0) return [];
     return Array.from(totals.values())
       .map((row) => ({
         ...row,
