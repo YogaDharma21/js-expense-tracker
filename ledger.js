@@ -182,6 +182,18 @@
       .sort((a, b) => b.totalCents - a.totalCents);
   }
 
+  function computeBudgetStatus(entries, monthKey, capCents) {
+    const scoped = monthKey && monthKey !== "all" ? filterEntries(entries, { month: monthKey, type: "expense" }) : filterEntries(entries, { type: "expense" });
+    const spentCents = scoped.reduce((sum, item) => sum + item.amountCents, 0);
+    if (!Number.isInteger(capCents) || capCents <= 0) {
+      return { month: monthKey || "all", spentCents, capCents: 0, remainingCents: 0, usedPct: 0, level: "none" };
+    }
+    const remainingCents = capCents - spentCents;
+    const usedPct = Math.round((spentCents / capCents) * 100);
+    const level = spentCents > capCents ? "over" : usedPct >= 80 ? "warn" : "ok";
+    return { month: monthKey || "all", spentCents, capCents, remainingCents, usedPct, level };
+  }
+
   const api = {
     validateEntryInput,
     createEntry,
@@ -194,6 +206,7 @@
     computeMonthlyTotals,
     listAvailableMonths,
     computeCategoryBreakdown,
+    computeBudgetStatus,
   };
 
   if (typeof module !== "undefined" && module.exports) {
