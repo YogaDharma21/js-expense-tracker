@@ -194,6 +194,19 @@
     return { month: monthKey || "all", spentCents, capCents, remainingCents, usedPct, level };
   }
 
+  function exportLedgerJson(entries, meta) {
+    const summary = summarizeEntries(entries);
+    const payload = {
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      meta: meta || {},
+      count: entries.length,
+      summary,
+      entries,
+    };
+    return JSON.stringify(payload, null, 2);
+  }
+
   const api = {
     validateEntryInput,
     createEntry,
@@ -207,6 +220,7 @@
     listAvailableMonths,
     computeCategoryBreakdown,
     computeBudgetStatus,
+    exportLedgerJson,
   };
 
   if (typeof module !== "undefined" && module.exports) {
