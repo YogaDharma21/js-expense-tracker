@@ -207,6 +207,42 @@
     return JSON.stringify(payload, null, 2);
   }
 
+  function importLedgerJson(rawJson) {
+    let parsed;
+    try {
+      parsed = JSON.parse(rawJson);
+    } catch (_err) {
+      return { ok: false, entries: existingEntries || [], importedCount: 0, skippedDuplicates: 0, errors: ["Invalid JSON syntax."] };
+    }
+    const rawList = Array.isArray(parsed) ? parsed : parsed && Array.isArray(parsed.entries) ? parsed.entries : null;
+    if (!rawList) {
+      return { ok: false, entries: existingEntries || [], importedCount: 0, skippedDuplicates: 0, errors: ["JSON must contain an entries array."] };
+    }
+
+    const accepted = [];
+    const errors = [];
+    let skippedDuplicates = 0;
+    for (let i = 0; i < rawList.length; i += 1) {
+      const item = rawList[i];
+      const cleanItem = item;
+      const res = typeof normalizeEntryRecord === "function"
+        ? normalizeEntryRecord(cleanItem, defaultIdGen())
+        : createEntry(cleanItem, defaultIdGen);
+      if (!res.ok) {
+        errors.push("Row " + (i + 1) + ": " + res.errors.join(" "));
+        continue;
+      }
+      const entry = res.entry;
+
+      accepted.push(entry);
+    }
+    if (errors.length > 0 && accepted.length === 0 && rawList.length > 0) {
+      return { ok: false, entries: existingEntries || [], importedCount: 0, skippedDuplicates, errors };
+    }
+    const finalEntries = (typeof useMerge !== "undefined" && useMerge) ? (existingEntries || []).concat(accepted) : accepted;
+    return { ok: true, entries: finalEntries, importedCount: accepted.length, skippedDuplicates, errors };
+  }
+
   const api = {
     validateEntryInput,
     createEntry,
@@ -221,6 +257,7 @@
     computeCategoryBreakdown,
     computeBudgetStatus,
     exportLedgerJson,
+    importLedgerJson,
   };
 
   if (typeof module !== "undefined" && module.exports) {
