@@ -15,8 +15,8 @@
   function validateEntryInput(input) {
     const src = input || {};
     const errors = [];
-    const title = String(src.title || "").trim();
-    const note = String(src.note || "").trim();
+    const title = Format.clampText(src.title, 80);
+    const note = Format.clampText(src.note || "", 160);
     if (!title) errors.push("Title is required.");
     const amountCents = Number.isInteger(src.amountCents)
       ? src.amountCents
