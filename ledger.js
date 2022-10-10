@@ -207,7 +207,7 @@
     return JSON.stringify(payload, null, 2);
   }
 
-  function importLedgerJson(rawJson) {
+  function importLedgerJson(rawJson, existingEntries, mode) {
     let parsed;
     try {
       parsed = JSON.parse(rawJson);
@@ -218,7 +218,8 @@
     if (!rawList) {
       return { ok: false, entries: existingEntries || [], importedCount: 0, skippedDuplicates: 0, errors: ["JSON must contain an entries array."] };
     }
-
+    const existingIds = new Set((existingEntries || []).map((e) => e.id));
+    const useMerge = mode === "merge";
     const accepted = [];
     const errors = [];
     let skippedDuplicates = 0;
