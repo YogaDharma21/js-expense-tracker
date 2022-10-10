@@ -234,7 +234,10 @@
         continue;
       }
       const entry = res.entry;
-
+      if (useMerge && existingIds.has(entry.id)) {
+        skippedDuplicates += 1;
+        continue;
+      }
       accepted.push(entry);
     }
     if (errors.length > 0 && accepted.length === 0 && rawList.length > 0) {
