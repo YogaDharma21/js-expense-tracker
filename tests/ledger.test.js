@@ -2,6 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const Format = require("../format.js");
 const Storage = require("../storage.js");
+const Ledger = require("../ledger.js");
 
 test("BudgetFormat converts dollars to integer cents without float drift", () => {
   assert.equal(Format.toCents("12.34"), 1234);
@@ -43,4 +44,17 @@ test("BudgetStorage sanitizes preferences and budgetCapCents", () => {
   const prefs = Storage.loadPreferences(mem);
   assert.equal(prefs.currency, "USD");
   assert.equal(prefs.budgetCapCents, 0);
+});
+
+test("BudgetLedger adds, updates, and deletes entries immutably", () => {
+  let list = [];
+  const a = Ledger.addEntry(list, { title: "Lunch", amount: "12.50", type: "expense", category: "Food", date: "2022-09-01" }, () => "e1");
+  assert.equal(a.ok, true);
+  list = a.entries;
+  const u = Ledger.updateEntry(list, "e1", { amount: "15.00" });
+  assert.equal(u.ok, true);
+  assert.equal(u.entry.amountCents, 1500);
+  const d = Ledger.deleteEntry(u.entries, "e1");
+  assert.equal(d.entries.length, 0);
+  assert.equal(d.removed.id, "e1");
 });
