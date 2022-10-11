@@ -58,3 +58,16 @@ test("BudgetLedger adds, updates, and deletes entries immutably", () => {
   assert.equal(d.entries.length, 0);
   assert.equal(d.removed.id, "e1");
 });
+
+test("BudgetLedger rejects invalid amounts/dates and summarizes cent totals", () => {
+  const bad = Ledger.addEntry([], { title: "", amount: "-5", type: "expense", category: "Food", date: "2022-02-30" });
+  assert.equal(bad.ok, false);
+  assert.ok(bad.errors.length >= 3);
+  let list = [];
+  list = Ledger.addEntry(list, { title: "Pay", amount: "1000.00", type: "income", category: "Income", date: "2022-09-01" }, () => "i1").entries;
+  list = Ledger.addEntry(list, { title: "Rent", amount: "420.50", type: "expense", category: "Housing", date: "2022-09-02" }, () => "e2").entries;
+  const sum = Ledger.summarizeEntries(list);
+  assert.equal(sum.totalIncomeCents, 100000);
+  assert.equal(sum.totalExpenseCents, 42050);
+  assert.equal(sum.netCents, 57950);
+});
