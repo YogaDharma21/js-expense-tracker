@@ -71,3 +71,12 @@ test("BudgetLedger rejects invalid amounts/dates and summarizes cent totals", ()
   assert.equal(sum.totalExpenseCents, 42050);
   assert.equal(sum.netCents, 57950);
 });
+
+test("BudgetLedger filters by category, month, type, and search query", () => {
+  let list = [];
+  list = Ledger.addEntry(list, { title: "Train Pass", amount: "30", type: "expense", category: "Transport", date: "2022-09-03", note: "Sept pass" }, () => "1").entries;
+  list = Ledger.addEntry(list, { title: "Book", amount: "20", type: "expense", category: "Study", date: "2022-10-04" }, () => "2").entries;
+  assert.equal(Ledger.filterEntries(list, { month: "2022-09" }).length, 1);
+  assert.equal(Ledger.filterEntries(list, { category: "Study" }).length, 1);
+  assert.equal(Ledger.filterEntries(list, { query: "sept" }).length, 1);
+});
