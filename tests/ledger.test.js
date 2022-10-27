@@ -80,3 +80,17 @@ test("BudgetLedger filters by category, month, type, and search query", () => {
   assert.equal(Ledger.filterEntries(list, { category: "Study" }).length, 1);
   assert.equal(Ledger.filterEntries(list, { query: "sept" }).length, 1);
 });
+
+test("BudgetLedger sorts deterministically and aggregates monthly totals", () => {
+  const entries = [
+    { id: "a", title: "A", amountCents: 1000, type: "expense", category: "Food", date: "2022-10-05", createdAt: 10 },
+    { id: "b", title: "B", amountCents: 5000, type: "income", category: "Income", date: "2022-09-01", createdAt: 20 },
+    { id: "c", title: "C", amountCents: 2000, type: "expense", category: "Food", date: "2022-09-10", createdAt: 30 },
+  ];
+  const sorted = Ledger.sortEntries(entries, "amount-desc");
+  assert.equal(sorted[0].id, "b");
+  const monthly = Ledger.computeMonthlyTotals(entries);
+  assert.equal(monthly.length, 2);
+  assert.equal(monthly[0].month, "2022-09");
+  assert.equal(monthly[0].netCents, 3000);
+});
