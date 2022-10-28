@@ -94,3 +94,18 @@ test("BudgetLedger sorts deterministically and aggregates monthly totals", () =>
   assert.equal(monthly[0].month, "2022-09");
   assert.equal(monthly[0].netCents, 3000);
 });
+
+test("BudgetLedger computes category shares and budget cap status", () => {
+  const entries = [
+    { id: "1", title: "Rent", amountCents: 60000, type: "expense", category: "Housing", date: "2022-11-01" },
+    { id: "2", title: "Dinner", amountCents: 20000, type: "expense", category: "Food", date: "2022-11-02" },
+  ];
+  const breakdown = Ledger.computeCategoryBreakdown(entries, "expense");
+  assert.equal(breakdown[0].category, "Housing");
+  assert.equal(breakdown[0].sharePct, 75);
+  assert.deepEqual(Ledger.computeCategoryBreakdown([], "expense"), []);
+  const warn = Ledger.computeBudgetStatus(entries, "2022-11", 90000);
+  assert.equal(warn.level, "warn");
+  const over = Ledger.computeBudgetStatus(entries, "2022-11", 70000);
+  assert.equal(over.level, "over");
+});
