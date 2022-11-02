@@ -109,3 +109,14 @@ test("BudgetLedger computes category shares and budget cap status", () => {
   const over = Ledger.computeBudgetStatus(entries, "2022-11", 70000);
   assert.equal(over.level, "over");
 });
+
+test("BudgetLedger exports and re-imports JSON cleanly", () => {
+  const entries = [
+    { id: "x1", title: "Desk Lamp", amountCents: 3500, type: "expense", category: "Study", date: "2022-12-01", note: "LED", createdAt: 100 },
+  ];
+  const json = Ledger.exportLedgerJson(entries);
+  const res = Ledger.importLedgerJson(json, [], "replace");
+  assert.equal(res.ok, true);
+  assert.equal(res.importedCount, 1);
+  assert.equal(res.entries[0].title, "Desk Lamp");
+});
