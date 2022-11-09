@@ -120,3 +120,16 @@ test("BudgetLedger exports and re-imports JSON cleanly", () => {
   assert.equal(res.importedCount, 1);
   assert.equal(res.entries[0].title, "Desk Lamp");
 });
+
+test("BudgetLedger deduplicates merge imports and rejects corrupt payloads", () => {
+  const existing = [
+    { id: "x1", title: "Desk Lamp", amountCents: 3500, type: "expense", category: "Study", date: "2022-12-01", note: "", createdAt: 100 },
+  ];
+  const payload = JSON.stringify({ entries: [existing[0], { id: "x2", title: "Pen", amountCents: 200, type: "expense", category: "Study", date: "2022-12-02" }] });
+  const merged = Ledger.importLedgerJson(payload, existing, "merge");
+  assert.equal(merged.ok, true);
+  assert.equal(merged.importedCount, 1);
+  assert.equal(merged.skippedDuplicates, 1);
+  assert.equal(merged.entries.length, 2);
+  assert.equal(Ledger.importLedgerJson("not-json").ok, false);
+});
