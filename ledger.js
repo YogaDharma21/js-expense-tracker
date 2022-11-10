@@ -40,16 +40,23 @@
     };
   }
 
-  function createEntry(input, idGen) {
-    const check = validateEntryInput(input);
+  function normalizeEntryRecord(raw, fallbackId) {
+    const check = validateEntryInput(raw);
     if (!check.ok) return { ok: false, errors: check.errors, entry: null };
-    const gen = typeof idGen === "function" ? idGen : defaultIdGen;
-    const entry = {
-      id: gen(),
-      ...check.value,
-      createdAt: Date.now(),
+    const id = raw && typeof raw.id === "string" && raw.id.trim() ? raw.id.trim() : fallbackId;
+    const createdAt = raw && typeof raw.createdAt === "number" ? raw.createdAt : Date.now();
+    return {
+      ok: true,
+      errors: [],
+      entry: { id, ...check.value, createdAt },
     };
-    return { ok: true, errors: [], entry };
+  }
+
+  function createEntry(input, idGen) {
+    const gen = typeof idGen === "function" ? idGen : defaultIdGen;
+    const res = normalizeEntryRecord(input, gen());
+    if (!res.ok) return { ok: false, errors: res.errors, entry: null };
+    return res;
   }
 
   function addEntry(entries, input, idGen) {
@@ -249,6 +256,7 @@
 
   const api = {
     validateEntryInput,
+    normalizeEntryRecord,
     createEntry,
     addEntry,
     deleteEntry,
