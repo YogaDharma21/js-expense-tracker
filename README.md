@@ -9,3 +9,8 @@ Vanilla JavaScript and localStorage personal budget tracker with zero build step
 ## Persistence
 - Saves ledger entries under `localStorage` key `budget_ledger_v1` and user preferences under `budget_prefs_v1`.
 - Falls back cleanly to in-memory storage during Node tests or restricted browser sessions.
+
+## Filtering, Rollups, and JSON Export
+- Filter by category, month (`YYYY-MM`), transaction type, or search query.
+- Computes chronological monthly income/expense/net summaries and category share percentages.
+- Exports and imports validated JSON snapshots with merge or replace modes.
