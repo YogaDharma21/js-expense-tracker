@@ -21,8 +21,58 @@
         <div class="cap-track"><div class="cap-fill" id="cap-fill" style="width: 0%"></div></div>
       </article>
     </section>
+    <main class="main-grid">
+      <aside class="card">
+        <h2 class="card-title" id="form-heading">Add Entry</h2>
+        <form id="entry-form" novalidate>
+          <input type="hidden" id="editing-id" value="">
+          <div class="field-group">
+            <label class="field-label" for="entry-title">Title</label>
+            <input class="input" id="entry-title" type="text" maxlength="80" placeholder="Groceries or Stipend" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="entry-amount">Amount</label>
+            <input class="input num" id="entry-amount" type="text" inputmode="decimal" placeholder="24.50" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="entry-type">Type</label>
+            <select class="select" id="entry-type">
+              <option value="expense" selected>Expense</option>
+              <option value="income">Income</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="entry-category">Category</label>
+            <select class="select" id="entry-category"></select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="entry-date">Date</label>
+            <input class="input num" id="entry-date" type="date" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="entry-note">Note (optional)</label>
+            <input class="input" id="entry-note" type="text" maxlength="160" placeholder="Short memo">
+          </div>
+          <div class="row-actions">
+            <button class="btn btn-primary" id="entry-submit-btn" type="submit">Save Entry</button>
+            <button class="btn" id="entry-cancel-edit" type="button" hidden>Cancel</button>
+          </div>
+          <p class="error-text" id="form-error" role="alert"></p>
+        </form>
+        <div class="field-group" style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
+          <label class="field-label" for="budget-cap-input">Monthly Cap Amount (0 = off)</label>
+          <div class="row-actions">
+            <input class="input num" id="budget-cap-input" type="text" inputmode="decimal" value="0">
+            <button class="btn" id="budget-cap-save" type="button">Set</button>
+          </div>
+        </div>
+      </aside>
+      <section>
+      </section>
+    </main>
   </div>
   <script src="format.js"></script>
   <script src="storage.js"></script>
+  <script src="ledger.js"></script>
 </body>
 </html>
