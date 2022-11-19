@@ -68,6 +68,23 @@
         </div>
       </aside>
       <section>
+        <div class="card">
+          <div class="toolbar">
+            <input class="search-pill" id="filter-search" type="search" placeholder="Search title or note" aria-label="Search entries">
+            <select class="select" id="filter-category" aria-label="Filter category" style="width:auto;"></select>
+            <select class="select" id="filter-month" aria-label="Filter month" style="width:auto;"><option value="all">All Months</option></select>
+            <select class="select" id="filter-sort" aria-label="Sort entries" style="width:auto;">
+              <option value="date-desc">Newest</option>
+              <option value="date-asc">Oldest</option>
+              <option value="amount-desc">Highest Amount</option>
+              <option value="amount-asc">Lowest Amount</option>
+            </select>
+          </div>
+          <div class="chip-row" style="margin-bottom:14px;">
+            <button class="chip is-active" type="button" data-type-filter="all">All</button>
+            <button class="chip" type="button" data-type-filter="expense">Expenses</button>
+            <button class="chip" type="button" data-type-filter="income">Income</button>
+          </div>
       </section>
     </main>
   </div>
