@@ -88,6 +88,21 @@
           <ul class="entry-list" id="entry-list"></ul>
           <p class="kpi-sub" id="empty-state">No entries match the current filter.</p>
         </div>
+        <div class="split-panels">
+          <section class="card">
+            <h2 class="card-title">Monthly Totals</h2>
+            <div class="table-wrap">
+              <table class="month-table">
+                <thead><tr><th>Month</th><th>Income</th><th>Expense</th><th>Net</th></tr></thead>
+                <tbody id="monthly-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="card">
+            <h2 class="card-title">Category Breakdown</h2>
+            <div id="category-bars" aria-label="Category spending distribution"></div>
+          </section>
+        </div>
       </section>
     </main>
   </div>
