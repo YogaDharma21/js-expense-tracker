@@ -10,6 +10,15 @@
   <div class="wrap">
     <header class="header-row">
       <h1 class="title">Expense Tracker</h1>
+      <div class="row-actions">
+        <select class="select" id="currency-select" aria-label="Currency">
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR</option>
+          <option value="IDR">IDR (Rp)</option>
+        </select>
+        <button class="btn" id="export-json-btn" type="button">Export JSON</button>
+        <label class="btn" style="display:inline-flex;align-items:center;">Import JSON<input type="file" id="import-json-input" accept="application/json,.json" hidden></label>
+      </div>
     </header>
     <section class="kpi-grid" aria-label="Budget summary">
       <article class="card"><div class="kpi-label">Income</div><div class="kpi-value num amt-income" id="kpi-income">$0.00</div><div class="kpi-sub num" id="kpi-income-count">0 entries</div></article>
