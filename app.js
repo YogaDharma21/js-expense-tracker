@@ -109,6 +109,82 @@
         capFill.className = "cap-fill" + (capInfo.level === "over" ? " is-over" : capInfo.level === "warn" ? " is-warn" : "");
       }
     }
+
+    function resetEditMode() {
+      if (editingIdEl) editingIdEl.value = "";
+      if (formHeadingEl) formHeadingEl.textContent = "Add Entry";
+      if (cancelEditEl) cancelEditEl.hidden = true;
+    }
+
+    function renderAll() {
+      const filtered = Ledger.sortEntries(Ledger.filterEntries(entries, filters), filters.sortBy);
+      renderKpis(entries);
+      if (subtotalEl) {
+        const sub = Ledger.summarizeEntries(filtered);
+        subtotalEl.textContent = "Showing " + filtered.length + " entries | Net " + Format.formatCurrency(sub.netCents, prefs.currency);
+      }
+      if (listEl) {
+        listEl.innerHTML = "";
+        filtered.forEach((item) => {
+          const li = document.createElement("li");
+          li.className = "entry-row";
+          const left = document.createElement("div");
+          const title = document.createElement("div");
+          title.className = "entry-title";
+          title.textContent = item.title;
+          const meta = document.createElement("div");
+          meta.className = "entry-meta num";
+          const cat = document.createElement("span");
+          cat.className = "badge-cat";
+          cat.textContent = item.category;
+          meta.appendChild(cat);
+          meta.appendChild(document.createTextNode(item.date + (item.note ? " | " + item.note : "")));
+          left.append(title, meta);
+          const right = document.createElement("div");
+          right.className = "row-actions";
+          const amt = document.createElement("span");
+          amt.className = "num " + (item.type === "income" ? "amt-income" : "amt-expense");
+          const prefix = item.type === "income" ? "+" : "-";
+          amt.textContent = prefix + Format.formatCurrency(item.amountCents, prefs.currency);
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "btn btn-sm";
+          editBtn.textContent = "Edit";
+          editBtn.addEventListener("click", () => {
+            if (editingIdEl) editingIdEl.value = item.id;
+            if (formHeadingEl) formHeadingEl.textContent = "Edit Entry";
+            if (cancelEditEl) cancelEditEl.hidden = false;
+            if (titleEl) titleEl.value = item.title;
+            if (amountEl) amountEl.value = Format.fromCents(item.amountCents);
+            if (typeEl) typeEl.value = item.type;
+            if (categoryEl) categoryEl.value = item.category;
+            if (dateEl) dateEl.value = item.date;
+            if (noteEl) noteEl.value = item.note || "";
+          });
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-sm";
+          delBtn.textContent = "Delete";
+          delBtn.addEventListener("click", () => {
+            const res = Ledger.deleteEntry(entries, item.id);
+            entries = res.entries;
+            lastDeleted = res.removed;
+            Storage.saveEntries(entries);
+            if (undoBanner && undoLabel && lastDeleted) {
+              undoBanner.hidden = false;
+              undoLabel.textContent = "Deleted: " + lastDeleted.title;
+            }
+            renderAll();
+          });
+          right.append(amt, editBtn, delBtn);
+          li.append(left, right);
+          listEl.appendChild(li);
+        });
+      }
+      if (typeof renderEmptyState === "function") renderEmptyState(emptyEl, filtered.length, entries.length);
+      else if (emptyEl) emptyEl.hidden = filtered.length > 0;
+    }
+    renderAll();
   }
 
   if (typeof document !== "undefined") {
