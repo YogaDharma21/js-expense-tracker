@@ -86,6 +86,29 @@
     if (dateEl && !dateEl.value) dateEl.value = isoOffsetDate(0);
     if (currencyEl) currencyEl.value = prefs.currency;
     if (capInputEl) capInputEl.value = Format.fromCents(prefs.budgetCapCents);
+
+    function renderKpis(allEntries) {
+      const sum = Ledger.summarizeEntries(allEntries);
+      if (kpiIncome) kpiIncome.textContent = Format.formatCurrency(sum.totalIncomeCents, prefs.currency);
+      if (kpiIncomeCount) kpiIncomeCount.textContent = sum.incomeCount + " entries";
+      if (kpiExpense) kpiExpense.textContent = Format.formatCurrency(sum.totalExpenseCents, prefs.currency);
+      if (kpiExpenseCount) kpiExpenseCount.textContent = sum.expenseCount + " entries";
+      if (kpiNet) {
+        const netVal = sum.netCents === 0 ? 0 : sum.netCents;
+        kpiNet.textContent = Format.formatCurrency(netVal, prefs.currency);
+        kpiNet.className = "kpi-value num " + (netVal < 0 ? "amt-expense" : "amt-income");
+      }
+      if (kpiTotalCount) kpiTotalCount.textContent = sum.count + " total";
+      const capInfo = Ledger.computeBudgetStatus(allEntries, filters.month, prefs.budgetCapCents);
+      if (kpiCapStatus) {
+        kpiCapStatus.textContent = capInfo.level === "none" ? "No Cap" : capInfo.usedPct + "% used";
+      }
+      if (capFill) {
+        const pct = Math.min(100, Math.max(0, capInfo.usedPct));
+        capFill.style.width = (capInfo.level === "none" ? 0 : pct) + "%";
+        capFill.className = "cap-fill" + (capInfo.level === "over" ? " is-over" : capInfo.level === "warn" ? " is-warn" : "");
+      }
+    }
   }
 
   if (typeof document !== "undefined") {
