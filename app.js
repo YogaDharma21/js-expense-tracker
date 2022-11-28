@@ -184,6 +184,40 @@
       if (typeof renderEmptyState === "function") renderEmptyState(emptyEl, filtered.length, entries.length);
       else if (emptyEl) emptyEl.hidden = filtered.length > 0;
     }
+
+    if (entryForm) {
+      entryForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (formErrorEl) formErrorEl.textContent = "";
+        const payload = {
+          title: titleEl ? titleEl.value : "",
+          amount: amountEl ? amountEl.value : "",
+          type: typeEl ? typeEl.value : "expense",
+          category: categoryEl ? categoryEl.value : "Food",
+          date: dateEl ? dateEl.value : "",
+          note: noteEl ? noteEl.value : "",
+        };
+        const editId = editingIdEl ? editingIdEl.value : "";
+        const res = editId ? Ledger.updateEntry(entries, editId, payload) : Ledger.addEntry(entries, payload);
+        if (!res.ok) {
+          if (formErrorEl) formErrorEl.textContent = res.errors.join(" ");
+          return;
+        }
+        entries = res.entries;
+        Storage.saveEntries(entries);
+        entryForm.reset();
+        if (dateEl) dateEl.value = isoOffsetDate(0);
+        resetEditMode();
+        renderAll();
+      });
+    }
+    if (cancelEditEl) {
+      cancelEditEl.addEventListener("click", () => {
+        if (entryForm) entryForm.reset();
+        if (dateEl) dateEl.value = isoOffsetDate(0);
+        resetEditMode();
+      });
+    }
     renderAll();
   }
 
