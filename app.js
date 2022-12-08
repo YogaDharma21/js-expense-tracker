@@ -110,6 +110,42 @@
       }
     }
 
+    function syncMonthDropdown() {
+      if (!filterMonthEl) return;
+      const months = Ledger.listAvailableMonths(entries);
+      const prev = filters.month;
+      filterMonthEl.innerHTML = '<option value="all">All Months</option>';
+      months.forEach((m) => {
+        const opt = document.createElement("option");
+        opt.value = m;
+        opt.textContent = Format.formatMonthLabel(m);
+        filterMonthEl.appendChild(opt);
+      });
+      filterMonthEl.value = filters.month;
+    }
+
+    function renderMonthlyTable() {
+      if (!monthlyTbody) return;
+      monthlyTbody.innerHTML = "";
+      const rows = Ledger.computeMonthlyTotals(entries);
+      rows.forEach((r) => {
+        const tr = document.createElement("tr");
+        const tdM = document.createElement("td");
+        tdM.textContent = Format.formatMonthLabel(r.month);
+        const tdI = document.createElement("td");
+        tdI.className = "num amt-income";
+        tdI.textContent = Format.formatCurrency(r.incomeCents, prefs.currency);
+        const tdE = document.createElement("td");
+        tdE.className = "num amt-expense";
+        tdE.textContent = Format.formatCurrency(r.expenseCents, prefs.currency);
+        const tdN = document.createElement("td");
+        tdN.className = "num";
+        tdN.textContent = Format.formatCurrency(r.netCents, prefs.currency);
+        tr.append(tdM, tdI, tdE, tdN);
+        monthlyTbody.appendChild(tr);
+      });
+    }
+
     function resetEditMode() {
       if (editingIdEl) editingIdEl.value = "";
       if (formHeadingEl) formHeadingEl.textContent = "Add Entry";
@@ -117,8 +153,10 @@
     }
 
     function renderAll() {
+      syncMonthDropdown();
       const filtered = Ledger.sortEntries(Ledger.filterEntries(entries, filters), filters.sortBy);
       renderKpis(entries);
+      renderMonthlyTable();
       if (subtotalEl) {
         const sub = Ledger.summarizeEntries(filtered);
         subtotalEl.textContent = "Showing " + filtered.length + " entries | Net " + Format.formatCurrency(sub.netCents, prefs.currency);
