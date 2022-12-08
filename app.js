@@ -218,6 +218,18 @@
         resetEditMode();
       });
     }
+
+    if (searchEl) searchEl.addEventListener("input", () => { filters.query = searchEl.value; renderAll(); });
+    if (filterCatEl) filterCatEl.addEventListener("change", () => { filters.category = filterCatEl.value; renderAll(); });
+    if (filterMonthEl) filterMonthEl.addEventListener("change", () => { filters.month = filterMonthEl.value; renderAll(); });
+    if (filterSortEl) filterSortEl.addEventListener("change", () => { filters.sortBy = filterSortEl.value; renderAll(); });
+    typeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filters.type = btn.getAttribute("data-type-filter") || "all";
+        typeBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
+        renderAll();
+      });
+    });
     renderAll();
   }
 
