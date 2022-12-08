@@ -146,6 +146,34 @@
       });
     }
 
+    function renderCategoryBars(scopedEntries) {
+      if (!catBarsEl) return;
+      catBarsEl.innerHTML = "";
+      const rows = Ledger.computeCategoryBreakdown(scopedEntries, "expense");
+      rows.forEach((row) => {
+        const wrap = document.createElement("div");
+        wrap.className = "bar-item";
+        const head = document.createElement("div");
+        head.className = "bar-head";
+        const lbl = document.createElement("span");
+        lbl.textContent = row.category;
+        const val = document.createElement("span");
+        val.className = "num";
+        val.textContent = Format.formatCurrency(row.totalCents, prefs.currency) + " (" + row.sharePct + "%)";
+        head.append(lbl, val);
+        const track = document.createElement("div");
+        track.className = "bar-track";
+        const fill = document.createElement("div");
+        fill.className = "bar-fill";
+        const clamped = Math.min(100, Math.max(0, row.sharePct));
+        fill.style.width = clamped + "%";
+        track.setAttribute("aria-label", row.category + " " + clamped + "%");
+        track.appendChild(fill);
+        wrap.append(head, track);
+        catBarsEl.appendChild(wrap);
+      });
+    }
+
     function resetEditMode() {
       if (editingIdEl) editingIdEl.value = "";
       if (formHeadingEl) formHeadingEl.textContent = "Add Entry";
@@ -157,6 +185,7 @@
       const filtered = Ledger.sortEntries(Ledger.filterEntries(entries, filters), filters.sortBy);
       renderKpis(entries);
       renderMonthlyTable();
+      renderCategoryBars(filtered);
       if (subtotalEl) {
         const sub = Ledger.summarizeEntries(filtered);
         subtotalEl.textContent = "Showing " + filtered.length + " entries | Net " + Format.formatCurrency(sub.netCents, prefs.currency);
