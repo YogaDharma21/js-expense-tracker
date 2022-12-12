@@ -297,6 +297,38 @@
         renderAll();
       });
     });
+
+    if (exportBtn) {
+      exportBtn.addEventListener("click", () => {
+        const json = Ledger.exportLedgerJson(entries, { currency: prefs.currency });
+        const blob = new Blob([json], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "expense-ledger-" + isoOffsetDate(0) + ".json";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    }
+    if (importInput) {
+      importInput.addEventListener("change", () => {
+        const file = importInput.files && importInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const res = Ledger.importLedgerJson(String(reader.result || ""), entries, "merge");
+          if (!res.ok) {
+            if (formErrorEl) formErrorEl.textContent = res.errors.join(" ");
+          } else {
+            entries = res.entries;
+            Storage.saveEntries(entries);
+            renderAll();
+          }
+          importInput.value = "";
+        };
+        reader.readAsText(file);
+      });
+    }
     renderAll();
   }
 
