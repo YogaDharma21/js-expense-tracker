@@ -349,6 +349,32 @@
         renderAll();
       });
     }
+
+    if (sampleBtn) {
+      sampleBtn.addEventListener("click", () => {
+        const samples = [
+          { title: "Monthly Allowance", amount: "1200.00", type: "income", category: "Income", date: isoOffsetDate(-12) },
+          { title: "Campus Rent", amount: "450.00", type: "expense", category: "Housing", date: isoOffsetDate(-10) },
+          { title: "Groceries", amount: "68.40", type: "expense", category: "Food", date: isoOffsetDate(-3) },
+          { title: "Bus Pass", amount: "24.00", type: "expense", category: "Transport", date: isoOffsetDate(-1) },
+        ];
+        samples.forEach((s) => {
+          const added = Ledger.addEntry(entries, s);
+          if (added.ok) entries = added.entries;
+        });
+        Storage.saveEntries(entries);
+        renderAll();
+      });
+    }
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        entries = [];
+        lastDeleted = null;
+        Storage.clearEntries();
+        if (undoBanner) undoBanner.hidden = true;
+        renderAll();
+      });
+    }
     renderAll();
   }
 
