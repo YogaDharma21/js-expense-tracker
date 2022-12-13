@@ -329,6 +329,26 @@
         reader.readAsText(file);
       });
     }
+
+    if (currencyEl) {
+      currencyEl.addEventListener("change", () => {
+        prefs = { ...prefs, currency: currencyEl.value };
+        Storage.savePreferences(prefs);
+        renderAll();
+      });
+    }
+    if (capSaveEl && capInputEl) {
+      capSaveEl.addEventListener("click", () => {
+        const cents = Format.toCents(capInputEl.value);
+        if (cents === null || cents < 0) {
+          if (formErrorEl) formErrorEl.textContent = "Cap must be zero or positive.";
+          return;
+        }
+        prefs = { ...prefs, budgetCapCents: cents };
+        Storage.savePreferences(prefs);
+        renderAll();
+      });
+    }
     renderAll();
   }
 
