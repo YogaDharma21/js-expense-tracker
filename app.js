@@ -121,6 +121,7 @@
         opt.textContent = Format.formatMonthLabel(m);
         filterMonthEl.appendChild(opt);
       });
+      filters.month = prev === "all" || months.includes(prev) ? prev : "all";
       filterMonthEl.value = filters.month;
     }
 
