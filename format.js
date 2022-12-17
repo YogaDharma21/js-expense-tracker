@@ -34,7 +34,7 @@
 
   function formatCurrency(cents, code) {
     const meta = CURRENCY_META[code] || CURRENCY_META.USD;
-    const safe = Math.trunc(cents);
+    const safe = cents === 0 ? 0 : Math.trunc(cents);
     const sign = safe < 0 ? "-" : "";
     const absCents = Math.abs(safe);
     const wholeUnits = meta.decimals === 0 ? Math.round(absCents / 100) : Math.floor(absCents / 100);
