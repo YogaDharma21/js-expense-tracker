@@ -237,6 +237,7 @@
             const res = Ledger.deleteEntry(entries, item.id);
             entries = res.entries;
             lastDeleted = res.removed;
+            if (editingIdEl && editingIdEl.value === item.id) resetEditMode();
             Storage.saveEntries(entries);
             if (undoBanner && undoLabel && lastDeleted) {
               undoBanner.hidden = false;
