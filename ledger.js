@@ -71,6 +71,11 @@
     return { entries: next, removed };
   }
 
+  function restoreDeletedEntry(entries, deletedEntry) {
+    if (!deletedEntry || entries.some((e) => e.id === deletedEntry.id)) return entries;
+    return entries.concat(deletedEntry);
+  }
+
   function updateEntry(entries, id, patch) {
     const idx = entries.findIndex((item) => item.id === id);
     if (idx === -1) return { ok: false, entries, errors: ["Entry not found."] };
@@ -260,6 +265,7 @@
     createEntry,
     addEntry,
     deleteEntry,
+    restoreDeletedEntry,
     updateEntry,
     summarizeEntries,
     filterEntries,
