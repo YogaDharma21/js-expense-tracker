@@ -377,6 +377,17 @@
         renderAll();
       });
     }
+
+    if (undoBtn) {
+      undoBtn.addEventListener("click", () => {
+        if (!lastDeleted) return;
+        entries = Ledger.restoreDeletedEntry(entries, lastDeleted);
+        lastDeleted = null;
+        if (undoBanner) undoBanner.hidden = true;
+        Storage.saveEntries(entries);
+        renderAll();
+      });
+    }
     renderAll();
   }
 
