@@ -388,6 +388,9 @@
         renderAll();
       });
     }
+
+    if (todayBtn && dateEl) todayBtn.addEventListener("click", () => { dateEl.value = isoOffsetDate(0); });
+    if (yesterdayBtn && dateEl) yesterdayBtn.addEventListener("click", () => { dateEl.value = isoOffsetDate(-1); });
     renderAll();
   }
 
