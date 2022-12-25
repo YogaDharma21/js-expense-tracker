@@ -18,7 +18,7 @@
       return Math.sign(raw) * Math.round((Math.abs(raw) + Number.EPSILON) * 100);
     }
     if (typeof raw === "string") {
-      const clean = String(raw).trim();
+      const clean = String(raw).trim().replace(/,/g, "");
       if (!/^-?\d+(\.\d{1,2})?$/.test(clean)) return null;
       const num = Number(clean);
       if (!Number.isFinite(num)) return null;
