@@ -6,6 +6,12 @@
     return d.toISOString().slice(0, 10);
   }
 
+  function renderEmptyState(emptyEl, visibleCount, totalCount) {
+    if (!emptyEl) return;
+    emptyEl.hidden = visibleCount > 0;
+    emptyEl.textContent = totalCount === 0 ? "No entries recorded yet." : "No entries match the current filter.";
+  }
+
   function initApp() {
     if (typeof document === "undefined") return;
     const Format = root.BudgetFormat;
