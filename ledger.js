@@ -237,7 +237,7 @@
     let skippedDuplicates = 0;
     for (let i = 0; i < rawList.length; i += 1) {
       const item = rawList[i];
-      const cleanItem = item;
+      const cleanItem = item && typeof item === "object" ? { ...item, note: Format.clampText(item.note || "", 160) } : item;
       const res = typeof normalizeEntryRecord === "function"
         ? normalizeEntryRecord(cleanItem, defaultIdGen())
         : createEntry(cleanItem, defaultIdGen);
