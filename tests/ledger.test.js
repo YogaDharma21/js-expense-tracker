@@ -133,3 +133,12 @@ test("BudgetLedger deduplicates merge imports and rejects corrupt payloads", () 
   assert.equal(merged.entries.length, 2);
   assert.equal(Ledger.importLedgerJson("not-json").ok, false);
 });
+
+test("BudgetLedger restores deleted entries and Format parses comma strings", () => {
+  assert.equal(Format.toCents("1,250.75"), 125075);
+  const row = { id: "u1", title: "Tea", amountCents: 350, type: "expense", category: "Food", date: "2022-12-15", createdAt: 1 };
+  const afterDel = Ledger.deleteEntry([row], "u1");
+  assert.equal(afterDel.entries.length, 0);
+  const restored = Ledger.restoreDeletedEntry(afterDel.entries, afterDel.removed);
+  assert.equal(restored.length, 1);
+});
