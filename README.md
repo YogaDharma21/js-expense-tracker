@@ -14,3 +14,7 @@ Vanilla JavaScript and localStorage personal budget tracker with zero build step
 - Filter by category, month (`YYYY-MM`), transaction type, or search query.
 - Computes chronological monthly income/expense/net summaries and category share percentages.
 - Exports and imports validated JSON snapshots with merge or replace modes.
+
+## Keyboard and Accessibility
+- All form inputs expose explicit labels and inline validation feedback.
+- Single-step Undo bar restores the most recently deleted ledger entry.
