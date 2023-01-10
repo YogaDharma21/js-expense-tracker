@@ -18,3 +18,13 @@ Vanilla JavaScript and localStorage personal budget tracker with zero build step
 ## Keyboard and Accessibility
 - All form inputs expose explicit labels and inline validation feedback.
 - Single-step Undo bar restores the most recently deleted ledger entry.
+
+## Structure and Testing
+- `format.js`: currency formatting, cent math, and calendar date checks.
+- `storage.js`: safe JSON persistence and memory storage mock.
+- `ledger.js`: CRUD, filters, monthly rollups, budget cap status, and JSON export/import.
+- `app.js`: DOM wiring and file export/import triggers.
+
+```bash
+node --test tests/ledger.test.js
+```
