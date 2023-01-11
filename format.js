@@ -77,6 +77,14 @@
     return clean.length > maxLen ? clean.slice(0, maxLen) : clean;
   }
 
+  function escapeCsvField(value) {
+    const text = String(value === undefined || value === null ? "" : value);
+    if (/[",\r\n]/.test(text)) {
+      return '"' + text.replace(/"/g, '""') + '"';
+    }
+    return text;
+  }
+
   const api = {
     CATEGORIES,
     CURRENCY_META,
@@ -89,6 +97,7 @@
     formatMonthLabel,
     normalizeWhitespace,
     clampText,
+    escapeCsvField,
   };
 
   if (typeof module !== "undefined" && module.exports) {
