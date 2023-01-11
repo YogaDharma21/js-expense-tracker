@@ -122,7 +122,8 @@
       if (f.category && f.category !== "all" && item.category !== f.category) return false;
       if (f.type && f.type !== "all" && item.type !== f.type) return false;
       if (f.month && f.month !== "all" && Format.getMonthKey(item.date) !== f.month) return false;
-
+      if (f.dateFrom && item.date < f.dateFrom) return false;
+      if (f.dateTo && item.date > f.dateTo) return false;
       if (q) {
         const hay = (item.title + " " + (item.note || "") + " " + item.category).toLowerCase();
         if (!hay.includes(q)) return false;
