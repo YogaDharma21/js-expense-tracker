@@ -142,3 +142,12 @@ test("BudgetLedger restores deleted entries and Format parses comma strings", ()
   const restored = Ledger.restoreDeletedEntry(afterDel.entries, afterDel.removed);
   assert.equal(restored.length, 1);
 });
+
+test("BudgetFormat avoids negative zero and Ledger clamps imported notes", () => {
+  assert.equal(Format.formatCurrency(-0, "USD"), "$0.00");
+  assert.equal(Format.formatCurrency(25000, "IDR"), "Rp 250");
+  const longNote = "x".repeat(220);
+  const imp = Ledger.importLedgerJson(JSON.stringify([{ id: "n1", title: "NoteTest", amountCents: 100, type: "expense", category: "Other", date: "2023-01-10", note: longNote }]));
+  assert.equal(imp.ok, true);
+  assert.equal(imp.entries[0].note.length, 160);
+});
