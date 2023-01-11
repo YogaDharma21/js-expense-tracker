@@ -338,6 +338,19 @@
       });
     }
 
+    if (exportCsvBtn) {
+      exportCsvBtn.addEventListener("click", () => {
+        const csv = Ledger.exportLedgerCsv(entries);
+        const blob = new Blob([csv], { type: "text/csv" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "expense-ledger-" + isoOffsetDate(0) + ".csv";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    }
+
     if (currencyEl) {
       currencyEl.addEventListener("change", () => {
         prefs = { ...prefs, currency: currencyEl.value };
