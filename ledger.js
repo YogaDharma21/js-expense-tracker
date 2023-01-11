@@ -219,6 +219,22 @@
     return JSON.stringify(payload, null, 2);
   }
 
+  function exportLedgerCsv(entries) {
+    const header = ["id", "date", "type", "category", "title", "amount", "note"].join(",");
+    const rows = entries.map((item) => {
+      return [
+        Format.escapeCsvField(item.id),
+        Format.escapeCsvField(item.date),
+        Format.escapeCsvField(item.type),
+        Format.escapeCsvField(item.category),
+        Format.escapeCsvField(item.title),
+        Format.escapeCsvField(Format.fromCents(item.amountCents)),
+        Format.escapeCsvField(item.note || ""),
+      ].join(",");
+    });
+    return [header].concat(rows).join("\n") + "\n";
+  }
+
   function importLedgerJson(rawJson, existingEntries, mode) {
     let parsed;
     try {
@@ -275,6 +291,7 @@
     computeCategoryBreakdown,
     computeBudgetStatus,
     exportLedgerJson,
+    exportLedgerCsv,
     importLedgerJson,
   };
 
