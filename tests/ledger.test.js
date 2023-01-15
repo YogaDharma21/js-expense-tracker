@@ -151,3 +151,16 @@ test("BudgetFormat avoids negative zero and Ledger clamps imported notes", () =>
   assert.equal(imp.ok, true);
   assert.equal(imp.entries[0].note.length, 160);
 });
+
+test("BudgetLedger exports RFC-4180 CSV and filters by dateFrom/dateTo", () => {
+  const rows = [
+    { id: "c1", title: "Coffee, Iced", amountCents: 550, type: "expense", category: "Food", date: "2023-01-05", note: 'With "oat" milk' },
+    { id: "c2", title: "Train", amountCents: 1200, type: "expense", category: "Transport", date: "2023-01-15", note: "" },
+  ];
+  const csv = Ledger.exportLedgerCsv(rows);
+  assert.ok(csv.includes('"Coffee, Iced"'));
+  assert.ok(csv.includes('"With ""oat"" milk"'));
+  const ranged = Ledger.filterEntries(rows, { dateFrom: "2023-01-10", dateTo: "2023-01-20" });
+  assert.equal(ranged.length, 1);
+  assert.equal(ranged[0].id, "c2");
+});
