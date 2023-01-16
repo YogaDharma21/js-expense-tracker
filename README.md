@@ -28,3 +28,7 @@ Vanilla JavaScript and localStorage personal budget tracker with zero build step
 ```bash
 node --test tests/ledger.test.js
 ```
+
+## CSV Export and Date Ranges
+- Exports RFC-4180 escaped CSV (`exportLedgerCsv`) alongside structured JSON backups.
+- Supports `dateFrom` and `dateTo` bounds in `filterEntries`.
